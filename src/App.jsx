@@ -1,8 +1,15 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { createClient } from '@supabase/supabase-js';
 
-// Publishable key: safe to ship, but keep Row Level Security ON (public = read-only) for the student table.
-const supabase = createClient('__SB_URL__', '__SB_KEY__');
+// Publishable key: safe to ship, with Row Level Security ON (public = read-only) for the student table.
+const supabaseUrl = 'https://pzplzdgdlnjfwbklxbfd.supabase.co';
+const supabaseAnonKey = 'sb_publishable_N3pli21Nl9PtLXeFkiuizg_W5Aw5MpM';
+let supabase = null;
+try {
+  supabase = createClient(supabaseUrl, supabaseAnonKey);
+} catch (err) {
+  console.error('Supabase init failed:', err);
+}
 
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600;700&display=swap';
@@ -1291,6 +1298,7 @@ export default function App() {
   useEffect(() => {
     (async () => {
       try {
+        if (!supabase) throw new Error('Supabase client not initialized');
         const { data, error } = await supabase.from('student').select('*');
         if (error) throw error;
         setPeopleData(data && data.length ? data : siteData.peopleFallback);
