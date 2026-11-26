@@ -13,7 +13,7 @@ try {
 
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600;700&display=swap';
-const IMG = (id, w = 800) => `https://images.unsplash.com/${id}?q=75&w=${w}&auto=format&fit=crop`;
+const IMG = (id, w = 800) => `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwIB7SEX1JvXWlqgSJJIGZ2YjHG2eBjlCVtG1i3ARTLS_eARKCKgi8uMc&s=10`;
 // Ask Unsplash for a smaller file when the card is small (faster on mobile data).
 const sized = (u, w) => (u && u.includes('unsplash.com') ? u.replace(/([?&])w=\d+/, `$1w=${w}`) : u);
 const hide = (e) => { e.currentTarget.style.display = 'none'; };
